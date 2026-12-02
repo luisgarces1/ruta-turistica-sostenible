@@ -177,7 +177,7 @@ function updateFilterUI() {
 }
 
 // 2. Custom Icons
-function getMarkerIcon(categoryStr) {
+function getMarkerIcon(categoryStr, customIcon = null) {
     const norm = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const targetNorm = norm(categoryStr);
     let catData = categories.find(c => norm(c.id) === targetNorm);
@@ -193,10 +193,11 @@ function getMarkerIcon(categoryStr) {
     }
 
     catData = catData || categories[0];
+    const displayIcon = customIcon || catData.icon;
 
     return L.divIcon({
         className: 'custom-div-icon bg-transparent border-none',
-        html: `<div class="${catData.color} w-7 h-7 rounded-full flex items-center justify-center text-white shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-[2px] border-white text-xs transform transition-transform duration-300 hover:scale-110 hover:shadow-xl">${catData.icon}</div>`,
+        html: `<div class="${catData.color} w-7 h-7 rounded-full flex items-center justify-center text-white shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-[2px] border-white text-xs transform transition-transform duration-300 hover:scale-110 hover:shadow-xl">${displayIcon}</div>`,
         iconSize: [28, 28],
         iconAnchor: [14, 14]
     });
@@ -213,7 +214,7 @@ function renderMarkers() {
 
     mockData.forEach(item => {
         const marker = L.marker([item.lat, item.lng], {
-            icon: getMarkerIcon(item.category),
+            icon: getMarkerIcon(item.category, item.icon),
             title: item.title // Esto habilita el tooltip nativo de hover
         });
 
@@ -297,7 +298,7 @@ function filterMarkers() {
         }
 
         if (isVisible) {
-            marker.setIcon(getMarkerIcon(matchedCatId));
+            marker.setIcon(getMarkerIcon(matchedCatId, marker.itemData.icon));
             if (!markerGroup.hasLayer(marker)) markerGroup.addLayer(marker);
         } else {
             if (markerGroup.hasLayer(marker)) markerGroup.removeLayer(marker);
@@ -335,8 +336,8 @@ function openSidePanel(data) {
         : (data.category || '').toUpperCase();
 
     sidePanel.innerHTML = `
-        <!-- Image Header (Fast Reveal + Skeleton) -->
-        <div class="relative h-36 md:h-48 w-full shrink overflow-hidden rounded-t-3xl md:rounded-t-2xl p-3 skeleton min-h-[140px]">
+        <!-- Image Header (Fast Reveal + Skeleton, sin etiquetas tapando la foto) -->
+        <div class="relative h-40 md:h-48 w-full shrink-0 overflow-hidden rounded-t-3xl md:rounded-t-2xl p-3 pb-2 skeleton min-h-[152px]">
             <img src="${data.image || 'assets/images/puntos/default-fallback.png'}" 
                  loading="eager"
                  onload="this.classList.add('img-fade-in'); this.parentElement.classList.remove('skeleton')"
@@ -344,24 +345,24 @@ function openSidePanel(data) {
                  class="w-full h-full object-cover rounded-2xl shadow-xl border-4 border-white/40 opacity-0 transition-opacity" 
                  alt="${data.title}">
             
-            <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
-            
-            <button onclick="closeSidePanel()" class="absolute top-5 right-5 bg-white/30 hover:bg-white/90 focus:bg-white backdrop-blur-md p-2 rounded-full text-white hover:text-gray-900 transition-all shadow-lg border border-white/30 z-[60] group">
+            <button onclick="closeSidePanel()" class="absolute top-5 right-5 bg-black/45 hover:bg-white/95 focus:bg-white backdrop-blur-md p-2 rounded-full text-white hover:text-gray-900 transition-all shadow-lg border border-white/30 z-[60] group">
                 <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
-            <div class="absolute bottom-5 left-5 right-5 z-[50] flex flex-wrap gap-1.5">
-                ${(allCatObjects.length ? allCatObjects : [categoryData]).map(catObj => `
-                    <span class="px-2.5 py-1 ${catObj?.color || 'bg-gray-800'} text-white text-[9px] font-black uppercase tracking-[0.08em] rounded-full shadow-2xl border border-white/40 backdrop-blur-md flex items-center gap-1.5 w-fit">
-                        ${catObj?.icon || ''} ${catObj?.label || 'Categoría'}
-                    </span>
-                `).join('')}
-            </div>
         </div>
 
             <!-- Content Body with Glass Effect -->
-            <div class="px-5 md:px-6 py-4 flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-4">
+            <div class="px-5 md:px-6 pt-1 pb-5 flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-3.5">
+                <!-- Category Badges (ubicadas debajo de la foto para no obstruir la imagen en móvil) -->
+                <div class="flex flex-wrap gap-1.5">
+                    ${(allCatObjects.length ? allCatObjects : [categoryData]).map(catObj => `
+                        <span class="px-2.5 py-1 ${catObj?.color || 'bg-gray-800'} text-white text-[9px] font-black uppercase tracking-[0.06em] rounded-full shadow-sm flex items-center gap-1 w-fit">
+                            ${data.icon || catObj?.icon || ''} ${catObj?.label || 'Categoría'}
+                        </span>
+                    `).join('')}
+                </div>
+
                 <!-- 1. Title Section -->
                 <div class="space-y-0">
                     <p class="text-hierarchy-subtitle text-[9px] mb-[-2px]">${data.location.split(',')[0]} / ${categoriesLabelText.toUpperCase()}</p>
@@ -2800,7 +2801,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="flex-1 min-w-0">
                         <p class="text-xs font-black text-gray-900 truncate uppercase tracking-tight">${item.title}</p>
                         <p class="text-[10px] text-gray-400 font-bold truncate flex items-center gap-1.5 uppercase tracking-tighter">
-                            <span class="${catInfo.color} text-white text-[8px] px-1.5 py-0.5 rounded">${catInfo.icon} ${catInfo.label}</span>
+                            <span class="${catInfo.color} text-white text-[8px] px-1.5 py-0.5 rounded">${item.icon || catInfo.icon} ${catInfo.label}</span>
                             <span>• ${item.location.split(',')[0]}</span>
                         </p>
                     </div>

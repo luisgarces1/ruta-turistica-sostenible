@@ -15,7 +15,7 @@ Plataforma web interactiva diseñada para visibilizar y promover los atractivos 
   - *Festividades y eventos*
   - *Turismo comunitario*
   - *Paradores turísticos*
-  - *Aeropuertos*
+  - *Aeropuertos y terminales*
   - *Infraestructura del corredor vial*
   - Un mismo punto de interés puede pertenecer a múltiples categorías simultáneamente, adaptando dinámicamente su marcador en el mapa.
 - **Planificador Inteligente de Itinerarios y Exportación a PDF:** Asistente paso a paso según ciudad de origen, intereses, acompañantes, presupuesto, ritmo de viaje y calendario de eventos, con generación instantánea de guía descargable en PDF (`jsPDF`).

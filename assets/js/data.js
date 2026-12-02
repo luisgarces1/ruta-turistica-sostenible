@@ -77,7 +77,7 @@ const categories = [
   },
   {
     "id": "otros",
-    "label": "Aeropuertos",
+    "label": "Aeropuertos y terminales",
     "icon": "✈️",
     "color": "bg-indigo-400"
   },
@@ -3583,6 +3583,99 @@ const mockData = [
       "Talleres de arte y artesanía",
       "Comida vegetariana y hospedaje",
       "Festival de Música Medicina del Caribe"
+    ]
+  },
+  {
+    "id": 166,
+    "category": "otros",
+    "categories": [
+      "otros"
+    ],
+    "icon": "🚌",
+    "title": "Terminal Metropolitana de Transportes de Barranquilla",
+    "description": "Es la terminal de buses intermunicipales e interdepartamentales del área metropolitana de Barranquilla. Queda en Soledad, a unos 6 km del centro de la ciudad, y es la puerta de llegada por carretera para quienes vienen a recorrer la Ruta Costera desde el interior del país o desde Cartagena. Desde aquí salen buses hacia Cartagena, Santa Marta, Valledupar, Sincelejo, Montería, Medellín y Bogotá, entre otras ciudades. Servicios: Taquillas de más de diez empresas autorizadas y compra de tiquetes en línea. Parqueadero público con vigilancia, estación de taxis, guarda equipaje, encomiendas, restaurantes, baños, cajeros, punto de carga y zona de coworking. Contacto: +57 316 017 8026 · www.ttbaq.com.co",
+    "lat": 10.908901,
+    "lng": -74.793443,
+    "image": "assets/images/puntos/terminal-barranquilla-1.webp",
+    "location": "Carrera 14 No. 54-186, Soledad, Atlántico.",
+    "hours": "Salidas según cada empresa. Atención al ciudadano: lun–vie, 8:00 a.m. – 12:00 m. y 1:00 p.m. – 5:30 p.m.",
+    "price": "Acceso gratuito (tiquetes según destino).",
+    "tags": [
+      "Terminal de transportes",
+      "Buses interdepartamentales",
+      "Taquillas y tiquetes en línea",
+      "Parqueadero y taxis",
+      "Coworking y servicios"
+    ]
+  },
+  {
+    "id": 167,
+    "category": "otros",
+    "categories": [
+      "otros"
+    ],
+    "icon": "🚌",
+    "title": "Terminal de Transportes de Cartagena",
+    "description": "Es la terminal principal de buses de Cartagena. Funciona desde 1994 sobre la carretera La Cordialidad, en el barrio El Pozón, y conecta a la ciudad con municipios y departamentos de la región y del resto del país. Para el viajero que llega a Cartagena por carretera es el punto de partida hacia la ciudad y hacia el norte de la Ruta Costera. Servicios: Taquillas de las empresas de transporte, puesto de información turística y de horarios, hotel con habitaciones con aire acondicionado, restaurantes y salas de espera, baños, cajeros, wifi gratuito, guarda equipaje, encomiendas y estación de taxis y buses. Contacto: Tel. 605 663 0454 · WhatsApp 320 572 1282 · www.terminaldecartagena.com",
+    "lat": 10.401704,
+    "lng": -75.459455,
+    "image": "assets/images/puntos/terminal-cartagena-1.webp",
+    "location": "Carretera La Cordialidad, Diag. 56 No. 57-236, El Pozón, Cartagena, Bolívar.",
+    "hours": "Abierta 24 horas (taxis, buses, cajeros y vigilancia). Atención al usuario: lun–vie, 7:00 a.m. – 12:00 m. y 1:00 p.m. – 5:30 p.m.",
+    "price": "Acceso gratuito (tiquetes según destino).",
+    "tags": [
+      "Terminal de transportes",
+      "Información turística",
+      "Wifi gratuito",
+      "Hotel y restaurantes",
+      "Estación de taxis y buses"
+    ]
+  },
+  {
+    "id": 168,
+    "category": "otros",
+    "categories": [
+      "otros"
+    ],
+    "icon": "🚌",
+    "title": "Terminal del Norte (Terminal Satélite Serena del Mar)",
+    "description": "Es la sede alterna de la Terminal de Transportes de Cartagena, en la zona norte de la ciudad, a la entrada de Tierrabaja (Serena del Mar). Abrió en diciembre de 2020 y opera con despachos regulares desde noviembre de 2022. Atiende sobre todo los viajes por la Vía al Mar, por lo que es la terminal más cercana al corredor de la Ruta Costera: desde aquí salen buses hacia Barranquilla y Santa Marta. Se llega en vehículo particular o en la ruta C017 de Transcaribe, que pasa por La Boquilla y Manzanillo del Mar. Servicios: Despachos de empresas interdepartamentales como Expreso Brasilia, Berlinas, Exalpa, Expreso del Sol, Concorde y Rápido El Carmen hacia Barranquilla y Santa Marta, por la Vía al Mar y por La Cordialidad. Contacto: Tel. 605 663 0454 · WhatsApp 320 572 1282 · www.terminaldecartagena.com/terminal-norte",
+    "lat": 10.492033,
+    "lng": -75.477741,
+    "image": "assets/images/puntos/terminal-del-norte-1.webp",
+    "location": "Zona Norte, entrada a Tierrabaja (Serena del Mar), Cartagena, Bolívar.",
+    "hours": "Salidas según el horario de cada empresa.",
+    "price": "Acceso gratuito (tiquetes según destino).",
+    "tags": [
+      "Terminal satélite",
+      "Vía al Mar",
+      "Ruta C017 Transcaribe",
+      "Buses hacia Barranquilla y Santa Marta"
+    ]
+  },
+  {
+    "id": 169,
+    "category": "playas",
+    "categories": [
+      "playas",
+      "ecoturismo",
+      "gastronomía"
+    ],
+    "title": "Gran Malecón del Mar (primer tramo: Playa Azul – Crespo)",
+    "description": "En la zona norte de Cartagena, el Gran Malecón del Mar devuelve a la ciudad su encuentro con el Caribe. Su primer tramo, de dos kilómetros, va desde Playa Azul, en La Boquilla, hasta el Parque Lineal de Crespo, junto al aeropuerto, y fue inaugurado por la Alcaldía de Cartagena el 30 de octubre de 2026. Es un paseo para caminar, trotar o pedalear frente al mar, con plazoletas, playa y atardeceres, y con la cocina de las matronas de La Boquilla en el restaurante La Matrona. La obra seguirá creciendo hacia El Cabrero, el Centro Histórico y Bocagrande. Servicios: Sendero peatonal y ciclorruta frente al mar, plazoletas, zona de calistenia y zona de mascotas. Playa con salvavidas, duchas y baños públicos. Chiringuitos, locales y quioscos de comida y bebida, entre ellos el restaurante La Matrona. Parqueadero en Playa Azul (180 cupos), punto de información y área de primeros auxilios. Agenda gratuita de deporte, bienestar y cultura: yoga, rumba aeróbica, rodadas nocturnas, cine al aire libre y música en vivo al atardecer. Sitio oficial: granmalecondelmarctg.com · Instagram: @granmalecondelmarctg",
+    "lat": 10.457841,
+    "lng": -75.509718,
+    "image": "assets/images/puntos/gran-malecon-del-mar-1.webp",
+    "location": "Playa Azul (La Boquilla) – Parque Lineal de Crespo, Cartagena, Bolívar.",
+    "hours": "Todos los días, de 5:00 a.m. a 10:00 p.m. (No fumar, alcohol ni drones; mascotas con correa).",
+    "price": "Gratuito (restaurantes, locales y parqueadero con costo aparte).",
+    "tags": [
+      "Sendero peatonal y ciclorruta",
+      "Playa con salvavidas",
+      "Restaurante La Matrona",
+      "Zona de calistenia y mascotas",
+      "Agenda deportiva y cultural",
+      "Atardeceres frente al mar"
     ]
   }
 ];
