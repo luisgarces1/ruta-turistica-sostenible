@@ -789,13 +789,18 @@ const ItineraryPlanner = {
                     </div>
                 </div>
 
-                <!-- Quick Mobile/Desktop Actions: Download PDF & View Full Guide -->
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="ItineraryPlanner.downloadPDF()" class="bg-[#FF6900] hover:bg-[#e05c00] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
-                        <i class="fa-solid fa-file-pdf"></i> Descargar PDF
-                    </button>
-                    <button onclick="ItineraryPlanner.renderFullItineraryPage(); if(window.showView) window.showView('itinerary');" class="bg-[#003087] hover:bg-[#002266] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
-                        <i class="fa-solid fa-list-check"></i> Ver Guía
+                <!-- Quick Mobile/Desktop Actions: Download PDF, View Full Guide & Google Maps -->
+                <div class="space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="ItineraryPlanner.downloadPDF()" class="bg-[#FF6900] hover:bg-[#e05c00] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-file-pdf"></i> Descargar PDF
+                        </button>
+                        <button onclick="ItineraryPlanner.renderFullItineraryPage(); if(window.showView) window.showView('itinerary');" class="bg-[#003087] hover:bg-[#002266] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-list-check"></i> Ver Guía
+                        </button>
+                    </div>
+                    <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${this.currentDayView})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-diamond-turn-right"></i> Abrir Día ${this.currentDayView} en Google Maps
                     </button>
                 </div>
 
@@ -1489,9 +1494,14 @@ const ItineraryPlanner = {
                                     <div class="flex flex-wrap gap-1.5">
                                         ${tagsHtml}
                                     </div>
-                                    <button onclick="ItineraryPlanner.viewStopOnMap(${i}, ${item.id})" class="text-[10px] font-black text-[#003087] bg-blue-50/50 border border-blue-100 hover:bg-[#003087] hover:text-white px-4 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95 shrink-0">
-                                        <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa
-                                    </button>
+                                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                        <button onclick="ItineraryPlanner.viewStopOnMap(${i}, ${item.id})" class="text-[10px] font-black text-[#003087] bg-blue-50/50 border border-blue-100 hover:bg-[#003087] hover:text-white px-4 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
+                                            <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa
+                                        </button>
+                                        <button onclick="window.openGoogleMaps(${item.lat}, ${item.lng})" class="text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 hover:text-white px-3.5 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
+                                            <i class="fa-solid fa-diamond-turn-right"></i> Google Maps
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1512,9 +1522,15 @@ const ItineraryPlanner = {
                                 <i class="fa-regular fa-calendar-check text-[11px] text-[#003087]"></i> ${dayLabel.toUpperCase()}
                             </p>
                         </div>
-                        <span class="text-xs font-black text-blue-700 bg-blue-50/80 border border-blue-100 px-4 py-2 rounded-full w-fit uppercase tracking-widest">
-                            ${stops.length} Parada${stops.length !== 1 ? 's' : ''} Programada${stops.length !== 1 ? 's' : ''}
-                        </span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-black text-blue-700 bg-blue-50/80 border border-blue-100 px-4 py-2 rounded-full w-fit uppercase tracking-widest">
+                                ${stops.length} Parada${stops.length !== 1 ? 's' : ''} Programada${stops.length !== 1 ? 's' : ''}
+                            </span>
+                            ${stops.length > 0 ? `
+                            <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${i})" class="text-[11px] font-black text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-sm transition-all active:scale-95 print:hidden">
+                                <i class="fa-solid fa-diamond-turn-right"></i> Ruta Día ${i} en Google Maps
+                            </button>` : ''}
+                        </div>
                     </div>
 
                     <div class="space-y-4">
@@ -1593,6 +1609,9 @@ const ItineraryPlanner = {
                     <div class="flex flex-wrap gap-2.5">
                         <button onclick="window.showView('map')" class="text-xs font-black text-white bg-[#003087] hover:bg-[#002266] px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-lg hover:-translate-y-0.5 active:scale-95">
                             <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa Interactivo
+                        </button>
+                        <button onclick="ItineraryPlanner.openRouteInGoogleMaps()" class="text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:scale-95">
+                            <i class="fa-solid fa-diamond-turn-right"></i> Abrir Ruta en Google Maps
                         </button>
                         <button onclick="ItineraryPlanner.downloadPDF()" class="text-xs font-black text-white bg-[#FF6900] hover:bg-[#e05c00] px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:scale-95">
                             <i class="fa-solid fa-file-pdf"></i> Descargar PDF
@@ -2198,6 +2217,55 @@ const ItineraryPlanner = {
             const el = document.getElementById('pdf-download-toast');
             if (el) el.remove();
         }, 12000);
+    },
+
+    openRouteInGoogleMaps(dayNum = null) {
+        if (!this.fullItinerary) return;
+
+        let stops = [];
+        if (dayNum !== null && dayNum !== undefined) {
+            stops = (this.fullItinerary[dayNum] || []).slice();
+        } else {
+            const seen = new Set();
+            const numDays = Object.keys(this.fullItinerary).length;
+            for (let i = 1; i <= numDays; i++) {
+                (this.fullItinerary[i] || []).forEach(p => {
+                    if (p && !seen.has(p.id)) {
+                        seen.add(p.id);
+                        stops.push(p);
+                    }
+                });
+            }
+        }
+
+        if (stops.length === 0) {
+            this.showCustomAlert('Sin paradas', 'No hay paradas programadas para abrir en Google Maps.');
+            return;
+        }
+
+        const originCoords = this.cityCoords[this.startCity] || this.cityCoords['Cartagena'];
+        const origin = `${originCoords[0]},${originCoords[1]}`;
+        const lastStop = stops[stops.length - 1];
+        const destination = `${lastStop.lat},${lastStop.lng}`;
+
+        let intermediates = stops.slice(0, -1);
+        // Google Maps móvil admite hasta 9 paradas intermedias (waypoints) por enlace
+        if (intermediates.length > 9) {
+            const sampled = [];
+            const step = (intermediates.length - 1) / 8;
+            for (let k = 0; k < 9; k++) {
+                sampled.push(intermediates[Math.round(k * step)]);
+            }
+            intermediates = sampled;
+        }
+
+        const waypointsStr = intermediates.map(p => `${p.lat},${p.lng}`).join('|');
+        let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+        if (waypointsStr) {
+            url += `&waypoints=${encodeURIComponent(waypointsStr)}`;
+        }
+
+        window.open(url, '_blank', 'noopener,noreferrer');
     },
 
     copyItineraryToClipboard() {
