@@ -6,8 +6,8 @@
  * 3. Cuadrículas del mapa (Esri ArcGIS) e imágenes: Cache con respaldo de red para moverse por el mapa sin señal.
  */
 
-const APP_CACHE = 'ruta-app-v9.12';
-const CDN_CACHE = 'ruta-cdn-v1.0';
+const APP_CACHE = 'ruta-app-v9.13';
+const CDN_CACHE = 'ruta-cdn-v1.1';
 const TILES_CACHE = 'ruta-tiles-v1.0';
 
 const CORE_ASSETS = [
@@ -15,9 +15,9 @@ const CORE_ASSETS = [
     './index.html',
     './assets/css/tailwind.min.css',
     './assets/images/logo-ruta-costera.svg',
-    './assets/js/data.js?v=9.12',
-    './assets/js/itinerary.js?v=9.12',
-    './assets/js/app.js?v=9.12'
+    './assets/js/data.js?v=9.13',
+    './assets/js/itinerary.js?v=9.13',
+    './assets/js/app.js?v=9.13'
 ];
 
 const CDN_ASSETS = [
@@ -27,9 +27,9 @@ const CDN_ASSETS = [
     'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css',
     'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js',
     'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css',
-    'https://npmcdn.com/flatpickr/dist/themes/material_blue.css',
+    'https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css',
     'https://cdn.jsdelivr.net/npm/flatpickr',
-    'https://npmcdn.com/flatpickr/dist/l10n/es.js',
+    'https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
 ];
 
