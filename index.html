@@ -251,20 +251,27 @@
 
     <!-- Header Institucional Ruta Costera | ISA Vías (Blanco Transparente Esmerilado → Azul Sólido #003087 al hacer scroll) -->
     <header id="rc-main-header" class="rc-header sticky top-0 z-[1050]">
-        <!-- 1. Header / Barra superior institucional azul #003087 (Escritorio, se oculta al hacer scroll) -->
-        <div class="rc-topbar hidden md:block bg-[#003087] text-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between text-xs">
+        <!-- 1. Header / Barra superior institucional azul #003087 (Visible en móvil y escritorio, se oculta al hacer scroll) -->
+        <div class="rc-topbar block bg-[#003087] text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 md:h-10 flex items-center justify-between text-[11px] md:text-xs gap-2">
                 <!-- Líneas de emergencia (ícono blanco línea fina) -->
-                <a href="https://www.rutacostera.co/contacto/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white/95 hover:text-white font-normal transition-colors group" title="Líneas de emergencia: 018000 977330 / 311 480 3629">
-                    <svg class="w-4 h-4 text-white/90 group-hover:scale-105 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
-                    <span>Líneas de emergencia</span>
-                    <span class="text-white/60 text-[11px] hidden lg:inline">· 018000 977330 / 311 480 3629</span>
+                <div class="flex items-center gap-2 min-w-0">
+                    <a href="https://www.rutacostera.co/contacto/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 md:gap-2 text-white/95 hover:text-white font-normal transition-colors group truncate" title="Líneas de emergencia: 018000 977330 / 311 480 3629">
+                        <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-white/90 group-hover:scale-105 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <span class="truncate">Líneas de emergencia</span>
+                        <span class="text-white/65 text-[11px] hidden lg:inline">· 018000 977330 / 311 480 3629</span>
+                    </a>
+                </div>
+
+                <!-- En móvil: número de emergencia directo para llamar -->
+                <a href="tel:3114803629" class="md:hidden inline-flex items-center gap-1 text-[11px] font-semibold text-white/95 hover:text-white shrink-0">
+                    <span>311 480 3629</span>
                 </a>
 
-                <!-- SÍGUENOS + Redes Sociales (con X moderna) + Selector de Idioma -->
-                <div class="flex items-center gap-5">
+                <!-- En escritorio: SÍGUENOS + Redes Sociales (con X moderna) + Selector de Idioma -->
+                <div class="hidden md:flex items-center gap-5">
                     <div class="flex items-center gap-3.5">
                         <span class="text-[11px] font-medium uppercase tracking-[0.12em] text-white/80">SÍGUENOS</span>
                         <div class="flex items-center gap-3 text-white">
@@ -802,9 +809,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- App JS -->
-    <script src="assets/js/data.js?v=9.16"></script>
-    <script src="assets/js/itinerary.js?v=9.16"></script>
-    <script src="assets/js/app.js?v=9.16"></script>
+    <script src="assets/js/data.js?v=9.17"></script>
+    <script src="assets/js/itinerary.js?v=9.17"></script>
+    <script src="assets/js/app.js?v=9.17"></script>
 
     <!-- Comportamiento de Header Corporativo al hacer scroll -->
     <script>

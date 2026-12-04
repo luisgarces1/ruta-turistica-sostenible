@@ -6,7 +6,7 @@
  * 3. Cuadrículas del mapa (Esri ArcGIS) e imágenes: Cache con respaldo de red para moverse por el mapa sin señal.
  */
 
-const APP_CACHE = 'ruta-app-v9.16';
+const APP_CACHE = 'ruta-app-v9.17';
 const CDN_CACHE = 'ruta-cdn-v1.1';
 const TILES_CACHE = 'ruta-tiles-v1.0';
 
@@ -16,9 +16,9 @@ const CORE_ASSETS = [
     './assets/css/tailwind.min.css',
     './assets/images/logo-ruta-costera.svg',
     './assets/images/logo-ruta-costera-azul.svg',
-    './assets/js/data.js?v=9.16',
-    './assets/js/itinerary.js?v=9.16',
-    './assets/js/app.js?v=9.16'
+    './assets/js/data.js?v=9.17',
+    './assets/js/itinerary.js?v=9.17',
+    './assets/js/app.js?v=9.17'
 ];
 
 const CDN_ASSETS = [
