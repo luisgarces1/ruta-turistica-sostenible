@@ -328,6 +328,7 @@ function resolveCategoryData(catId) {
 }
 
 function openSidePanel(data) {
+    if (typeof stopActiveAudio === 'function') stopActiveAudio();
     const rawCats = (data.categories && data.categories.length) ? data.categories : [data.category];
     const allCatObjects = rawCats.map(resolveCategoryData).filter(Boolean);
     const categoryData = allCatObjects[0] || resolveCategoryData(data.category);
@@ -389,7 +390,7 @@ function openSidePanel(data) {
                     </div>
                 </div>
 
-                <button id="narrate-btn" onclick="toggleNarration(this)" 
+                <button id="narrate-btn" onclick="toggleNarration(this, ${data.id})" 
                         class="audioguide-btn w-full py-4 rounded-xl flex items-center justify-center gap-4 font-black text-[10px] uppercase tracking-[0.2em] shadow-sm group relative overflow-hidden">
                     <div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition-colors duration-300 relative z-10">
                         <i class="fa-solid fa-play text-[#003087] ml-0.5 transition-transform group-hover:scale-110" id="narrate-icon"></i>
@@ -410,7 +411,7 @@ function openSidePanel(data) {
                     </div>
                 </div>
 
-                <!-- 4. Google Maps Button -->
+                <!-- 4. Google Maps Button (+ Apple Maps on iPhone/iPad) -->
                 <button onclick="openGoogleMaps(${data.lat}, ${data.lng})" class="w-full h-12 flex items-center justify-center btn-primary-glow text-white font-black text-base rounded-xl relative overflow-hidden group shrink-0">
                     <span class="relative z-10 flex items-center gap-2 uppercase tracking-tighter">
                         Ver ruta en mapa
@@ -418,6 +419,10 @@ function openSidePanel(data) {
                     </span>
                     <div class="absolute inset-0 bg-white/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out pointer-events-none"></div>
                 </button>
+                ${(typeof window.isIOSDevice === 'function' && window.isIOSDevice()) ? `
+                <button onclick="openAppleMaps(${data.lat}, ${data.lng})" class="w-full h-10 flex items-center justify-center gap-2 bg-slate-900 hover:bg-black text-white font-black text-xs uppercase tracking-wider rounded-xl shadow-sm transition-all active:scale-95 shrink-0">
+                    <i class="fa-brands fa-apple text-sm"></i> Abrir en Apple Maps
+                </button>` : ''}
 
                 <!-- 5. Description -->
                 <div id="poi-description-text" class="glass-card rounded-xl p-3 text-[12px] md:text-[13px] text-gray-700 leading-tight font-medium italic">
@@ -436,6 +441,29 @@ function openSidePanel(data) {
     sidePanel.classList.remove('translate-y-full', 'md:translate-x-[120%]');
 }
 
+// 5. Accessibility Logic (MP3 Audioguide with Browser TTS Fallback)
+let currentUtterance = null;
+let currentAudioElement = null;
+window.audioInterval = null;
+let audioSeconds = 0;
+
+function stopActiveAudio() {
+    if (currentAudioElement) {
+        try {
+            currentAudioElement.pause();
+            currentAudioElement.currentTime = 0;
+        } catch (_) {}
+        currentAudioElement = null;
+    }
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
+    if (window.audioInterval) {
+        clearInterval(window.audioInterval);
+        window.audioInterval = null;
+    }
+}
+
 window.closeSidePanel = function (returnToContext = true) {
     // Slide out
     sidePanel.classList.add('translate-y-full', 'md:translate-x-[120%]');
@@ -446,25 +474,78 @@ window.closeSidePanel = function (returnToContext = true) {
     } else if (!activeMunicipalityContext) {
         filterMarkers();
     }
-    // Stop any ongoing narration
-    if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-    }
-    if (window.audioInterval) {
-        clearInterval(window.audioInterval);
-        window.audioInterval = null;
-    }
+    // Stop any ongoing narration (MP3 or browser TTS)
+    stopActiveAudio();
 }
 
 // Ensure panel is closed at start
 closeSidePanel();
 
-// 5. Accessibility Logic (TTS with UI Feedback)
-let currentUtterance = null;
-window.audioInterval = null;
-let audioSeconds = 0;
+function startAudioUI(wave, btn, icon, textSpan, timer) {
+    if (wave) {
+        wave.classList.remove('hidden');
+        wave.classList.add('flex');
+    }
+    if (btn) btn.classList.add('active');
+    if (icon) {
+        icon.classList.replace('fa-play', 'fa-stop');
+        icon.parentElement.classList.replace('bg-blue-50', 'bg-white/20');
+    }
+    if (textSpan) textSpan.innerText = 'Detener Audioguía';
 
-window.toggleNarration = function(btn) {
+    audioSeconds = 0;
+    if (timer) timer.innerText = '00:00';
+    if (window.audioInterval) clearInterval(window.audioInterval);
+    window.audioInterval = setInterval(() => {
+        audioSeconds++;
+        const mins = Math.floor(audioSeconds / 60).toString().padStart(2, '0');
+        const secs = (audioSeconds % 60).toString().padStart(2, '0');
+        if (timer) timer.innerText = `${mins}:${secs}`;
+    }, 1000);
+}
+
+function startBrowserTTS(text, wave, btn, icon, textSpan, timer) {
+    if (!('speechSynthesis' in window)) {
+        alert("Lo siento, tu navegador no soporta la lectura de voz.");
+        return;
+    }
+    currentUtterance = new SpeechSynthesisUtterance(text);
+
+    // Dynamic Voice Language Mapping (es-CO por defecto para Colombia)
+    let voiceLang = 'es-CO';
+    const currentLang = window.currentLanguageCode || 'es';
+    if (currentLang === 'en') voiceLang = 'en-US';
+    else if (currentLang === 'pt') voiceLang = 'pt-BR';
+    else if (currentLang === 'fr') voiceLang = 'fr-FR';
+
+    currentUtterance.lang = voiceLang;
+
+    if ('getVoices' in window.speechSynthesis) {
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+            const langMatches = voices.filter(v => v.lang.toLowerCase().startsWith(currentLang));
+            if (langMatches.length > 0) {
+                const bestVoice =
+                    langMatches.find(v => v.lang.toLowerCase() === voiceLang.toLowerCase() && /natural|neural|google|online/i.test(v.name)) ||
+                    langMatches.find(v => v.lang.toLowerCase() === voiceLang.toLowerCase()) ||
+                    langMatches.find(v => /natural|neural|google|online/i.test(v.name)) ||
+                    langMatches[0];
+                if (bestVoice) {
+                    currentUtterance.voice = bestVoice;
+                }
+            }
+        }
+    }
+
+    currentUtterance.rate = 0.92;
+    currentUtterance.onstart = () => startAudioUI(wave, btn, icon, textSpan, timer);
+    currentUtterance.onend = () => stopAudioUI(wave, btn, icon, textSpan);
+    currentUtterance.onerror = () => stopAudioUI(wave, btn, icon, textSpan);
+
+    window.speechSynthesis.speak(currentUtterance);
+}
+
+window.toggleNarration = function(btn, pointId) {
     const wave = document.getElementById('audio-wave');
     const icon = document.getElementById('narrate-icon');
     const textSpan = document.getElementById('narrate-text');
@@ -472,89 +553,61 @@ window.toggleNarration = function(btn) {
     const descEl = document.getElementById('poi-description-text');
     if (!descEl) return;
     const text = descEl.innerText;
-    
-    if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
+
+    const isPlayingMP3 = currentAudioElement && !currentAudioElement.paused;
+    const isSpeakingTTS = window.speechSynthesis && window.speechSynthesis.speaking;
+
+    if (isPlayingMP3 || isSpeakingTTS) {
+        stopActiveAudio();
         stopAudioUI(wave, btn, icon, textSpan);
         return;
     }
 
-    if ('speechSynthesis' in window) {
-        currentUtterance = new SpeechSynthesisUtterance(text);
-        
-        // Dynamic Voice Language Mapping
-        let voiceLang = 'es-ES';
-        const currentLang = window.currentLanguageCode || 'es';
-        if (currentLang === 'en') voiceLang = 'en-US';
-        else if (currentLang === 'pt') voiceLang = 'pt-PT';
-        else if (currentLang === 'fr') voiceLang = 'fr-FR';
-        
-        currentUtterance.lang = voiceLang;
-        
-        // Find a more human, natural-sounding voice if available
-        if ('getVoices' in window.speechSynthesis) {
-            const voices = window.speechSynthesis.getVoices();
-            if (voices && voices.length > 0) {
-                // Filter voices that match the active language prefix (e.g., 'es', 'en')
-                const langMatches = voices.filter(v => v.lang.toLowerCase().startsWith(currentLang));
-                
-                if (langMatches.length > 0) {
-                    // Prioritize modern Neural, Google, or Natural voices (much more human-like)
-                    const bestVoice = langMatches.find(v => {
-                        const name = v.name.toLowerCase();
-                        return name.includes('natural') || name.includes('google') || name.includes('neural') || name.includes('online');
-                    }) || langMatches.find(v => v.lang.toLowerCase() === voiceLang.toLowerCase()) || langMatches[0];
-                    
-                    if (bestVoice) {
-                        currentUtterance.voice = bestVoice;
-                    }
-                }
-            }
+    const currentLang = window.currentLanguageCode || 'es';
+
+    // Prioridad 1: Reproducir audioguía MP3 colombiana (idéntica en iPhone, Android, Windows y Mac)
+    if (currentLang === 'es' && pointId) {
+        const audio = new Audio(`assets/audio/es/${pointId}.mp3`);
+        currentAudioElement = audio;
+
+        let fellBack = false;
+        const fallbackToTTS = () => {
+            if (fellBack) return;
+            fellBack = true;
+            if (currentAudioElement === audio) currentAudioElement = null;
+            startBrowserTTS(text, wave, btn, icon, textSpan, timer);
+        };
+
+        audio.addEventListener('playing', () => {
+            startAudioUI(wave, btn, icon, textSpan, timer);
+        });
+        audio.addEventListener('ended', () => {
+            currentAudioElement = null;
+            stopAudioUI(wave, btn, icon, textSpan);
+        });
+        audio.addEventListener('error', fallbackToTTS);
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => fallbackToTTS());
         }
-        
-        currentUtterance.rate = 0.9; // Slightly slower for more professional feel
-        
-        currentUtterance.onstart = () => {
-            wave.classList.remove('hidden');
-            wave.classList.add('flex');
-            btn.classList.add('active');
-            icon.classList.replace('fa-play', 'fa-stop');
-            icon.parentElement.classList.replace('bg-blue-50', 'bg-white/20');
-            textSpan.innerText = 'Detener Audioguía';
-            
-            // Start timer
-            audioSeconds = 0;
-            timer.innerText = '00:00';
-            window.audioInterval = setInterval(() => {
-                audioSeconds++;
-                const mins = Math.floor(audioSeconds / 60).toString().padStart(2, '0');
-                const secs = (audioSeconds % 60).toString().padStart(2, '0');
-                timer.innerText = `${mins}:${secs}`;
-            }, 1000);
-        };
-
-        currentUtterance.onend = () => {
-            stopAudioUI(wave, btn, icon, textSpan);
-        };
-
-        currentUtterance.onerror = () => {
-            stopAudioUI(wave, btn, icon, textSpan);
-        };
-
-        window.speechSynthesis.speak(currentUtterance);
-    } else {
-        alert("Lo siento, tu navegador no soporta la lectura de voz.");
+        return;
     }
+
+    // Prioridad 2: Respaldo automático con voz del navegador para otros idiomas
+    startBrowserTTS(text, wave, btn, icon, textSpan, timer);
 }
 
 function stopAudioUI(wave, btn, icon, textSpan) {
     if (!wave) return;
     wave.classList.add('hidden');
     wave.classList.remove('flex');
-    btn.classList.remove('active');
-    icon.classList.replace('fa-stop', 'fa-play');
-    icon.parentElement.classList.replace('bg-white/20', 'bg-blue-50');
-    textSpan.innerText = 'Escuchar Audioguía';
+    if (btn) btn.classList.remove('active');
+    if (icon) {
+        icon.classList.replace('fa-stop', 'fa-play');
+        icon.parentElement.classList.replace('bg-white/20', 'bg-blue-50');
+    }
+    if (textSpan) textSpan.innerText = 'Escuchar Audioguía';
     
     if (window.audioInterval) {
         clearInterval(window.audioInterval);
@@ -562,21 +615,23 @@ function stopAudioUI(wave, btn, icon, textSpan) {
     }
 }
 
-// 6. Navigation Logic (Google Maps with dynamic origin)
+// 6. Navigation Logic (Google Maps & Apple Maps starting from user's current GPS location)
+window.isIOSDevice = function() {
+    const ua = navigator.userAgent || '';
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+};
+
 window.openGoogleMaps = function(lat, lng) {
-    // Coordenadas de centros por defecto si no hay Planificador activo
-    const cityCoords = {
-        'Cartagena': '10.4248,-75.5474',
-        'Barranquilla': '10.9685,-74.7813'
-    };
-    
-    // Intentar obtener la ciudad del ItineraryPlanner, si no, usar Cartagena por defecto
-    const startCity = (window.ItineraryPlanner && window.ItineraryPlanner.startCity) || 'Cartagena';
-    const origin = cityCoords[startCity];
-    
-    const url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${lat},${lng}`;
-    window.open(url, '_blank');
-}
+    // Al omitir el parámetro "origin", Google Maps usa automáticamente la ubicación actual del usuario
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}&travelmode=driving`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+};
+
+window.openAppleMaps = function(lat, lng) {
+    // Al omitir "saddr", Apple Maps inicia automáticamente desde la ubicación actual del iPhone/iPad
+    const url = `https://maps.apple.com/?dirflg=d&daddr=${encodeURIComponent(`${lat},${lng}`)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+};
 
 // 7. Performance Optimizer: Preload first 10 images
 function preloadImages() {

@@ -791,17 +791,21 @@ const ItineraryPlanner = {
 
                 <!-- Quick Mobile/Desktop Actions: Download PDF, View Full Guide & Google Maps -->
                 <div class="space-y-2">
+                    <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${this.currentDayView})" class="w-full bg-[#003087] hover:bg-[#002266] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+                        <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i> Abrir Día ${this.currentDayView} en Google Maps
+                    </button>
+                    ${(typeof window.isIOSDevice === 'function' && window.isIOSDevice()) ? `
+                    <button onclick="ItineraryPlanner.openRouteInAppleMaps(${this.currentDayView})" class="w-full bg-slate-900 hover:bg-black text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+                        <i class="fa-brands fa-apple text-xs"></i> Abrir Día ${this.currentDayView} en Apple Maps
+                    </button>` : ''}
                     <div class="grid grid-cols-2 gap-2">
                         <button onclick="ItineraryPlanner.downloadPDF()" class="bg-[#FF6900] hover:bg-[#e05c00] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
                             <i class="fa-solid fa-file-pdf"></i> Descargar PDF
                         </button>
-                        <button onclick="ItineraryPlanner.renderFullItineraryPage(); if(window.showView) window.showView('itinerary');" class="bg-[#003087] hover:bg-[#002266] text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                        <button onclick="ItineraryPlanner.renderFullItineraryPage(); if(window.showView) window.showView('itinerary');" class="bg-white hover:bg-blue-50 text-[#003087] border border-blue-200 text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
                             <i class="fa-solid fa-list-check"></i> Ver Guía
                         </button>
                     </div>
-                    <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${this.currentDayView})" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black uppercase tracking-wider py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
-                        <i class="fa-solid fa-diamond-turn-right"></i> Abrir Día ${this.currentDayView} en Google Maps
-                    </button>
                 </div>
 
                 <!-- Day Tabs Container -->
@@ -1495,11 +1499,15 @@ const ItineraryPlanner = {
                                         ${tagsHtml}
                                     </div>
                                     <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                        <button onclick="ItineraryPlanner.viewStopOnMap(${i}, ${item.id})" class="text-[10px] font-black text-[#003087] bg-blue-50/50 border border-blue-100 hover:bg-[#003087] hover:text-white px-4 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
-                                            <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa
+                                        <button onclick="window.openGoogleMaps(${item.lat}, ${item.lng})" class="text-[10px] font-black text-white bg-[#003087] hover:bg-[#002266] px-3.5 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
+                                            <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i> Google Maps
                                         </button>
-                                        <button onclick="window.openGoogleMaps(${item.lat}, ${item.lng})" class="text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-600 hover:text-white px-3.5 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
-                                            <i class="fa-solid fa-diamond-turn-right"></i> Google Maps
+                                        ${(typeof window.isIOSDevice === 'function' && window.isIOSDevice()) ? `
+                                        <button onclick="window.openAppleMaps(${item.lat}, ${item.lng})" class="text-[10px] font-black text-white bg-slate-900 hover:bg-black px-3.5 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
+                                            <i class="fa-brands fa-apple text-xs"></i> Apple Maps
+                                        </button>` : ''}
+                                        <button onclick="ItineraryPlanner.viewStopOnMap(${i}, ${item.id})" class="text-[10px] font-black text-[#003087] bg-white border border-blue-200 hover:bg-blue-50 px-4 py-2 rounded-xl flex items-center gap-1.5 uppercase tracking-wider transition-all shadow-sm active:scale-95">
+                                            <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa
                                         </button>
                                     </div>
                                 </div>
@@ -1527,9 +1535,13 @@ const ItineraryPlanner = {
                                 ${stops.length} Parada${stops.length !== 1 ? 's' : ''} Programada${stops.length !== 1 ? 's' : ''}
                             </span>
                             ${stops.length > 0 ? `
-                            <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${i})" class="text-[11px] font-black text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-sm transition-all active:scale-95 print:hidden">
-                                <i class="fa-solid fa-diamond-turn-right"></i> Ruta Día ${i} en Google Maps
-                            </button>` : ''}
+                            <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${i})" class="text-[11px] font-black text-white bg-[#003087] hover:bg-[#002266] px-4 py-2 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-sm transition-all active:scale-95 print:hidden">
+                                <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i> Ruta Día ${i} en Google Maps
+                            </button>
+                            ${(typeof window.isIOSDevice === 'function' && window.isIOSDevice()) ? `
+                            <button onclick="ItineraryPlanner.openRouteInAppleMaps(${i})" class="text-[11px] font-black text-white bg-slate-900 hover:bg-black px-4 py-2 rounded-full flex items-center gap-1.5 uppercase tracking-wider shadow-sm transition-all active:scale-95 print:hidden">
+                                <i class="fa-brands fa-apple text-xs"></i> Apple Maps
+                            </button>` : ''}` : ''}
                         </div>
                     </div>
 
@@ -1594,7 +1606,7 @@ const ItineraryPlanner = {
                     <div class="text-left space-y-1">
                         <h4 class="text-sm font-black text-[#047857] uppercase tracking-wider">¡Guía de viaje generada con éxito!</h4>
                         <p class="text-xs text-[#065f46] font-medium leading-relaxed">
-                            Tu ruta ha quedado guardada automáticamente en este dispositivo. Puedes explorarla en el <strong>Mapa Interactivo</strong> o <strong>Descargar el PDF</strong> para llevarla contigo.
+                            Tu ruta ha quedado guardada automáticamente en este dispositivo. Puedes abrirla por día en <strong>Google Maps</strong>, enviarla a tu <strong>WhatsApp</strong> o <strong>Descargar el PDF</strong> con enlaces para llevarla contigo.
                         </p>
                     </div>
                 </div>
@@ -1607,19 +1619,19 @@ const ItineraryPlanner = {
                         </button>
                     </div>
                     <div class="flex flex-wrap gap-2.5">
-                        <button onclick="window.showView('map')" class="text-xs font-black text-white bg-[#003087] hover:bg-[#002266] px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-lg hover:-translate-y-0.5 active:scale-95">
-                            <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa Interactivo
-                        </button>
-                        <button onclick="ItineraryPlanner.openRouteInGoogleMaps()" class="text-xs font-black text-white bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:scale-95">
-                            <i class="fa-solid fa-diamond-turn-right"></i> Abrir Ruta en Google Maps
+                        <button onclick="ItineraryPlanner.openGoogleMapsDayPicker()" class="text-xs font-black text-white bg-[#003087] hover:bg-[#002266] px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-lg hover:-translate-y-0.5 active:scale-95">
+                            <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i> Abrir Ruta en Google Maps
                         </button>
                         <button onclick="ItineraryPlanner.downloadPDF()" class="text-xs font-black text-white bg-[#FF6900] hover:bg-[#e05c00] px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:scale-95">
                             <i class="fa-solid fa-file-pdf"></i> Descargar PDF
                         </button>
-                        <button onclick="ItineraryPlanner.copyItineraryToClipboard()" class="text-xs font-black text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:scale-95">
-                            <i class="fa-solid fa-copy text-[#14b8a6]"></i> Copiar Guía
+                        <button onclick="window.showView('map')" class="text-xs font-black text-[#003087] bg-white hover:bg-blue-50 border border-blue-200 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:scale-95">
+                            <i class="fa-solid fa-map-location-dot"></i> Ver en Mapa Interactivo
                         </button>
-                        <button onclick="ItineraryPlanner.open()" class="text-xs font-black text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:scale-95">
+                        <button onclick="ItineraryPlanner.copyItineraryToClipboard()" class="text-xs font-black text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:scale-95">
+                            <i class="fa-solid fa-copy text-[#0099FF]"></i> Copiar Guía
+                        </button>
+                        <button onclick="ItineraryPlanner.open()" class="text-xs font-black text-[#003087] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 shadow-sm hover:-translate-y-0.5 active:scale-95">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> Planificar otro viaje
                         </button>
                     </div>
@@ -1766,6 +1778,10 @@ const ItineraryPlanner = {
                 stops.forEach((item, idx) => {
                     bodyText += `  Parada ${idx + 1}: ${item.title} (${item.location.split(',')[0]})\n`;
                 });
+                const dayMapsUrl = this.getGoogleMapsRouteUrl(i);
+                if (dayMapsUrl) {
+                    bodyText += `  Ruta Día ${i} en Google Maps: ${dayMapsUrl}\n`;
+                }
             }
             bodyText += `--------------------------------------------------\n\n`;
         }
@@ -1954,6 +1970,10 @@ const ItineraryPlanner = {
                 stops.forEach((item, idx) => {
                     bodyText += `  Parada ${idx + 1}: ${item.title} (${item.location.split(',')[0]})\n`;
                 });
+                const dayMapsUrl = this.getGoogleMapsRouteUrl(i);
+                if (dayMapsUrl) {
+                    bodyText += `  Ruta Día ${i} en Google Maps: ${dayMapsUrl}\n`;
+                }
             }
             bodyText += `--------------------------------------------------\n\n`;
         }
@@ -2097,8 +2117,19 @@ const ItineraryPlanner = {
                         doc.setTextColor(0, 48, 135);
                         doc.setFont('helvetica', 'bold');
                         doc.setFontSize(9.5);
-                        const titleLines = doc.splitTextToSize(cleanText(stop.title || 'Sin nombre'), contentW - 20);
+                        const titleLines = doc.splitTextToSize(cleanText(stop.title || 'Sin nombre'), contentW - 38);
                         doc.text(titleLines[0], margin + 13, y + 7.5);
+
+                        // Enlace clicable a Google Maps para esta parada individual
+                        const stopMapUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${stop.lat},${stop.lng}`)}&travelmode=driving`;
+                        doc.setFillColor(239, 246, 255);
+                        doc.setDrawColor(191, 219, 254);
+                        doc.roundedRect(margin + contentW - 22, y + 3, 19, 6.5, 1.5, 1.5, 'FD');
+                        doc.setTextColor(0, 48, 135);
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(6.5);
+                        doc.text('Ver Mapa', margin + contentW - 12.5, y + 7.2, { align: 'center' });
+                        doc.link(margin + contentW - 22, y + 3, 19, 6.5, { url: stopMapUrl });
 
                         // Ubicación y horario/ingreso
                         doc.setTextColor(90, 105, 125);
@@ -2111,6 +2142,20 @@ const ItineraryPlanner = {
 
                         y += 23;
                     });
+
+                    // Botón clicable en el PDF para abrir la ruta completa de ese día en Google Maps
+                    const dayMapsUrl = this.getGoogleMapsRouteUrl(i);
+                    if (dayMapsUrl) {
+                        checkNewPage(12);
+                        doc.setFillColor(0, 48, 135); // #003087 azul marca
+                        doc.roundedRect(margin, y, contentW, 8.5, 2, 2, 'F');
+                        doc.setTextColor(255, 255, 255);
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(8);
+                        doc.text(cleanText(`ABRIR RUTA DEL DÍA ${i} EN GOOGLE MAPS (TOCABLE DESDE CELULAR)`), margin + contentW / 2, y + 5.6, { align: 'center' });
+                        doc.link(margin, y, contentW, 8.5, { url: dayMapsUrl });
+                        y += 11;
+                    }
                 }
                 y += 4;
             }
@@ -2219,32 +2264,29 @@ const ItineraryPlanner = {
         }, 12000);
     },
 
-    openRouteInGoogleMaps(dayNum = null) {
-        if (!this.fullItinerary) return;
-
-        let stops = [];
+    getStopsForRoute(dayNum = null) {
+        if (!this.fullItinerary) return [];
         if (dayNum !== null && dayNum !== undefined) {
-            stops = (this.fullItinerary[dayNum] || []).slice();
-        } else {
-            const seen = new Set();
-            const numDays = Object.keys(this.fullItinerary).length;
-            for (let i = 1; i <= numDays; i++) {
-                (this.fullItinerary[i] || []).forEach(p => {
-                    if (p && !seen.has(p.id)) {
-                        seen.add(p.id);
-                        stops.push(p);
-                    }
-                });
-            }
+            return (this.fullItinerary[dayNum] || []).slice();
         }
-
-        if (stops.length === 0) {
-            this.showCustomAlert('Sin paradas', 'No hay paradas programadas para abrir en Google Maps.');
-            return;
+        const stops = [];
+        const seen = new Set();
+        const numDays = Object.keys(this.fullItinerary).length;
+        for (let i = 1; i <= numDays; i++) {
+            (this.fullItinerary[i] || []).forEach(p => {
+                if (p && !seen.has(p.id)) {
+                    seen.add(p.id);
+                    stops.push(p);
+                }
+            });
         }
+        return stops;
+    },
 
-        const originCoords = this.cityCoords[this.startCity] || this.cityCoords['Cartagena'];
-        const origin = `${originCoords[0]},${originCoords[1]}`;
+    getGoogleMapsRouteUrl(dayNum = null) {
+        const stops = this.getStopsForRoute(dayNum);
+        if (stops.length === 0) return null;
+
         const lastStop = stops[stops.length - 1];
         const destination = `${lastStop.lat},${lastStop.lng}`;
 
@@ -2260,11 +2302,245 @@ const ItineraryPlanner = {
         }
 
         const waypointsStr = intermediates.map(p => `${p.lat},${p.lng}`).join('|');
-        let url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+        // Al omitir "origin", Google Maps inicia automáticamente desde la ubicación actual (GPS) del usuario
+        let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
         if (waypointsStr) {
             url += `&waypoints=${encodeURIComponent(waypointsStr)}`;
         }
+        return url;
+    },
 
+    getAppleMapsRouteUrl(dayNum = null) {
+        let stops = this.getStopsForRoute(dayNum);
+        if (stops.length === 0) return null;
+
+        // Apple Maps admite hasta 14 destinos encadenados con múltiples parámetros daddr
+        if (stops.length > 14) {
+            const sampled = [];
+            const step = (stops.length - 1) / 13;
+            for (let k = 0; k < 14; k++) {
+                sampled.push(stops[Math.round(k * step)]);
+            }
+            stops = sampled;
+        }
+
+        // Al omitir "saddr", Apple Maps inicia automáticamente desde la ubicación actual del iPhone/iPad
+        const daddrParams = stops.map(p => `daddr=${encodeURIComponent(`${p.lat},${p.lng}`)}`).join('&');
+        return `https://maps.apple.com/?dirflg=d&${daddrParams}`;
+    },
+
+    buildWhatsAppRoutesText() {
+        if (!this.fullItinerary) return '';
+        const numDays = Object.keys(this.fullItinerary).length;
+        let msg = `🗺️ *Mi Ruta Turística Sostenible* (${numDays} día${numDays !== 1 ? 's' : ''})\n`;
+        msg += `📍 Ruta: ${this.startCity} · ${this.selectedCompanion}\n\n`;
+
+        for (let i = 1; i <= numDays; i++) {
+            const stops = this.fullItinerary[i] || [];
+            const date = new Date(this.startDate);
+            date.setDate(date.getDate() + (i - 1));
+            const dayLabel = date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+            msg += `📅 *DÍA ${i} (${dayLabel})*\n`;
+
+            if (stops.length === 0) {
+                msg += `Sin paradas programadas.\n\n`;
+            } else {
+                stops.forEach((item, idx) => {
+                    msg += `${idx + 1}. ${item.title}\n`;
+                });
+                const dayUrl = this.getGoogleMapsRouteUrl(i);
+                if (dayUrl) {
+                    msg += `🚗 Abrir Día ${i} en Google Maps:\n${dayUrl}\n`;
+                }
+                msg += `\n`;
+            }
+        }
+        return msg.trim();
+    },
+
+    shareRoutesToWhatsApp() {
+        const text = this.buildWhatsAppRoutesText();
+        if (!text) return;
+        const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+    },
+
+    copyDayMapsLink(dayNum, btnEl) {
+        const url = this.getGoogleMapsRouteUrl(dayNum);
+        if (!url) return;
+        const onCopied = () => {
+            if (!btnEl) return;
+            const prevHtml = btnEl.innerHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-check"></i>';
+            btnEl.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-300');
+            setTimeout(() => {
+                btnEl.innerHTML = prevHtml;
+                btnEl.classList.remove('bg-emerald-100', 'text-emerald-700', 'border-emerald-300');
+            }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(onCopied).catch(() => {
+                prompt('Copia este enlace de Google Maps:', url);
+            });
+        } else {
+            prompt('Copia este enlace de Google Maps:', url);
+        }
+    },
+
+    openGoogleMapsDayPicker() {
+        if (!this.fullItinerary) return;
+
+        const numDays = Object.keys(this.fullItinerary).length;
+        const isIOS = (typeof window.isIOSDevice === 'function' && window.isIOSDevice());
+        // Si el viaje es de 1 solo día y no es iPhone/iPad, abrir directamente en Google Maps
+        if (numDays <= 1 && !isIOS) {
+            this.openRouteInGoogleMaps(1);
+            return;
+        }
+
+        const existing = document.getElementById('gmaps-day-picker-modal');
+        if (existing) existing.remove();
+
+        let daysCardsHtml = '';
+        for (let i = 1; i <= numDays; i++) {
+            const stops = this.fullItinerary[i] || [];
+            const date = new Date(this.startDate);
+            date.setDate(date.getDate() + (i - 1));
+            const dayDateStr = date.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+
+            const stopsListHtml = stops.length > 0
+                ? stops.map((item, idx) => `
+                    <li class="flex items-center justify-between gap-2 text-xs text-gray-700 py-2 border-b border-gray-100 last:border-b-0">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-5 h-5 rounded-full bg-blue-50 text-[#003087] font-black text-[10px] flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span class="font-bold leading-snug">${item.title}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="window.openGoogleMaps(${item.lat}, ${item.lng})" title="Ir solo a esta parada en Google Maps" class="text-[10px] font-extrabold text-[#003087] hover:text-white hover:bg-[#003087] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg transition-colors">
+                                <i class="fa-solid fa-location-dot"></i> Ir
+                            </button>
+                            ${isIOS ? `
+                            <button onclick="window.openAppleMaps(${item.lat}, ${item.lng})" title="Abrir esta parada en Apple Maps" class="text-[10px] font-extrabold text-white bg-slate-900 hover:bg-black px-2 py-1 rounded-lg transition-colors">
+                                <i class="fa-brands fa-apple"></i>
+                            </button>` : ''}
+                        </div>
+                    </li>
+                `).join('')
+                : `<li class="text-xs text-gray-400 italic py-2">Sin paradas programadas para este día.</li>`;
+
+            daysCardsHtml += `
+                <div class="bg-gray-50/80 border border-gray-200/80 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#003087] text-white text-[10px] font-black uppercase tracking-wider">Día ${i}</span>
+                            <span class="text-xs font-extrabold text-gray-600 capitalize">${dayDateStr}</span>
+                        </div>
+                        <span class="text-[10px] font-black text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full uppercase">
+                            ${stops.length} parada${stops.length !== 1 ? 's' : ''}
+                        </span>
+                    </div>
+
+                    <ul class="bg-white rounded-xl border border-gray-100 px-3 py-1">
+                        ${stopsListHtml}
+                    </ul>
+
+                    ${stops.length > 0 ? `
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="ItineraryPlanner.openRouteInGoogleMaps(${i})" class="flex-1 py-2.5 px-3.5 rounded-xl bg-[#003087] hover:bg-[#002266] text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+                                <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i> ${isIOS ? `Google Maps · Día ${i}` : `Navegar Día ${i}`}
+                            </button>
+                            <button onclick="ItineraryPlanner.copyDayMapsLink(${i}, this)" title="Copiar enlace de Google Maps del Día ${i}" class="h-10 px-3 rounded-xl bg-white hover:bg-gray-100 text-gray-600 border border-gray-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 shrink-0">
+                                <i class="fa-solid fa-link"></i><span class="hidden sm:inline text-[11px]">Copiar</span>
+                            </button>
+                        </div>
+                        ${isIOS ? `
+                        <button onclick="ItineraryPlanner.openRouteInAppleMaps(${i})" class="w-full py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-black text-white text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 shadow-sm transition-all active:scale-95">
+                            <i class="fa-brands fa-apple text-sm"></i> Abrir Día ${i} en Apple Maps (iPhone)
+                        </button>` : ''}
+                    </div>` : ''}
+                </div>
+            `;
+        }
+
+        const modal = document.createElement('div');
+        modal.id = 'gmaps-day-picker-modal';
+        modal.className = 'fixed inset-0 z-[500] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in';
+        modal.innerHTML = `
+            <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden border border-gray-100">
+                <div class="bg-[#003087] px-5 py-4 sm:px-6 sm:py-5 flex items-start justify-between gap-3 text-white">
+                    <div class="text-left space-y-1">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-diamond-turn-right text-[#0099FF]"></i>
+                            <h3 class="text-sm sm:text-base font-black uppercase tracking-tight">Rutas por Día en Google Maps</h3>
+                        </div>
+                        <p class="text-[11px] text-blue-100/85 font-medium leading-snug">
+                            Tu itinerario ya queda guardado en este celular. También puedes enviártelo por WhatsApp o descargar el PDF con enlaces clicables.
+                        </p>
+                    </div>
+                    <button id="close-gmaps-picker-btn" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors shrink-0" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="p-4 sm:p-5 overflow-y-auto space-y-3 text-left">
+                    ${daysCardsHtml}
+                </div>
+
+                <div class="px-4 py-3.5 sm:px-5 bg-gray-50 border-t border-gray-200/70 space-y-2.5">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="ItineraryPlanner.shareRoutesToWhatsApp()" class="py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Guardar en WhatsApp
+                        </button>
+                        <button onclick="ItineraryPlanner.downloadPDF()" class="py-2.5 px-3 rounded-xl bg-[#FF6900] hover:bg-[#e05c00] text-white text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95">
+                            <i class="fa-solid fa-file-pdf"></i> PDF con Enlaces
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between pt-0.5">
+                        <button onclick="ItineraryPlanner.openRouteInGoogleMaps(null)" class="text-[11px] font-extrabold text-gray-500 hover:text-[#003087] flex items-center gap-1.5 transition-colors">
+                            <i class="fa-solid fa-route"></i> Ver viaje completo
+                        </button>
+                        <button id="cancel-gmaps-picker-btn" class="text-xs font-black text-gray-500 hover:text-gray-800 px-3 py-1 rounded-lg hover:bg-gray-200/60 transition-colors">
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const closeModal = () => {
+            modal.remove();
+            document.removeEventListener('keydown', onEsc);
+        };
+        const onEsc = (e) => {
+            if (e.key === 'Escape') closeModal();
+        };
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        modal.querySelector('#close-gmaps-picker-btn').addEventListener('click', closeModal);
+        modal.querySelector('#cancel-gmaps-picker-btn').addEventListener('click', closeModal);
+        document.addEventListener('keydown', onEsc);
+
+        document.body.appendChild(modal);
+    },
+
+    openRouteInGoogleMaps(dayNum = null) {
+        const url = this.getGoogleMapsRouteUrl(dayNum);
+        if (!url) {
+            this.showCustomAlert('Sin paradas', 'No hay paradas programadas para abrir en Google Maps.');
+            return;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+    },
+
+    openRouteInAppleMaps(dayNum = null) {
+        const url = this.getAppleMapsRouteUrl(dayNum);
+        if (!url) {
+            this.showCustomAlert('Sin paradas', 'No hay paradas programadas para abrir en Apple Maps.');
+            return;
+        }
         window.open(url, '_blank', 'noopener,noreferrer');
     },
 
@@ -2294,6 +2570,10 @@ const ItineraryPlanner = {
                 stops.forEach((item, idx) => {
                     bodyText += `  Parada ${idx + 1}: ${item.title} (${item.location.split(',')[0]})\n`;
                 });
+                const dayMapsUrl = this.getGoogleMapsRouteUrl(i);
+                if (dayMapsUrl) {
+                    bodyText += `  Ruta Día ${i} en Google Maps: ${dayMapsUrl}\n`;
+                }
             }
             bodyText += `--------------------------------------------------\n\n`;
         }
