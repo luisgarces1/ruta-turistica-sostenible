@@ -73,12 +73,12 @@
             background-color: #ffffff;
         }
 
-        /* Submenu Dropdown */
+        /* Submenu Dropdown (Azul Oficial #003087) */
         .rc-submenu-panel {
-            background-color: #1c2a35;
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-color: #003087;
+            border: 1px solid rgba(255, 255, 255, 0.16);
             border-radius: 10px;
-            box-shadow: 0 18px 40px rgba(0, 15, 35, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 24, 67, 0.38);
             overflow: hidden;
             padding: 6px;
         }
@@ -90,15 +90,34 @@
             padding: 10px 14px;
             font-size: 13px;
             font-weight: 400;
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.92);
             border-radius: 6px;
             transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
         }
 
         .rc-submenu-item:hover {
-            background-color: #003087;
+            background-color: #001f5c;
             color: #ffffff;
             padding-left: 17px;
+        }
+
+        /* Scroll state del header (idéntico al sitio corporativo) */
+        .rc-topbar {
+            max-height: 44px;
+            opacity: 1;
+            transition: max-height 0.25s ease, opacity 0.2s ease;
+        }
+
+        .rc-header.is-scrolled .rc-topbar {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            border-bottom-width: 0;
+        }
+
+        .rc-header.is-scrolled {
+            background-color: #003087 !important;
+            box-shadow: 0 8px 28px rgba(0, 24, 67, 0.28);
         }
 
         /* Official Figma Footer Styles */
@@ -189,10 +208,10 @@
 
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col relative">
 
-    <!-- Header Institucional Ruta Costera | ISA Vías (Estilo Corporativo Oficial) -->
-    <header class="rc-header bg-[#1c2a35]/95 backdrop-blur-md text-white shadow-lg sticky top-0 z-[1050] border-t-4 border-[#003087] md:border-t-0 border-b border-white/10">
-        <!-- 1. Header / Barra superior institucional azul #003087 (Escritorio) -->
-        <div class="hidden md:block bg-[#003087]">
+    <!-- Header Institucional Ruta Costera | ISA Vías (Azul Esmerilado → Sólido #003087 al hacer scroll) -->
+    <header id="rc-main-header" class="rc-header bg-[#003087]/90 backdrop-blur-md text-white shadow-md sticky top-0 z-[1050] transition-all duration-300">
+        <!-- 1. Header / Barra superior institucional azul #003087 (Escritorio, se oculta al hacer scroll) -->
+        <div class="rc-topbar hidden md:block bg-[#002870] border-b border-white/15">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between text-xs">
                 <!-- Líneas de emergencia (ícono blanco línea fina) -->
                 <a href="https://www.rutacostera.co/contacto/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white/95 hover:text-white font-normal transition-colors group" title="Líneas de emergencia: 018000 977330 / 311 480 3629">
@@ -740,9 +759,23 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- App JS -->
-    <script src="assets/js/data.js?v=9.14"></script>
-    <script src="assets/js/itinerary.js?v=9.14"></script>
-    <script src="assets/js/app.js?v=9.14"></script>
+    <script src="assets/js/data.js?v=9.15"></script>
+    <script src="assets/js/itinerary.js?v=9.15"></script>
+    <script src="assets/js/app.js?v=9.15"></script>
+
+    <!-- Comportamiento de Header Corporativo al hacer scroll -->
+    <script>
+        (function () {
+            const header = document.getElementById('rc-main-header');
+            if (!header) return;
+            const updateHeader = () => {
+                if (window.scrollY > 24) header.classList.add('is-scrolled');
+                else header.classList.remove('is-scrolled');
+            };
+            window.addEventListener('scroll', updateHeader, { passive: true });
+            updateHeader();
+        })();
+    </script>
 
     <!-- Initialize Swiper -->
     <script>
