@@ -327,6 +327,66 @@ function resolveCategoryData(catId) {
     return found;
 }
 
+function renderContactCard(contact) {
+    if (!contact || (!contact.phone && !contact.email && !contact.web)) return '';
+    const rows = [];
+
+    if (contact.phone) {
+        const lines = contact.phone.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const formatted = lines.map(ln => {
+            const m = ln.match(/(\+?\d[\d\s\-]{6,}\d)/);
+            if (m) {
+                const tel = m[1].replace(/[^\d+]/g, '');
+                return `<a href="tel:${tel}" class="hover:text-[#003087] underline decoration-blue-200 underline-offset-2">${ln}</a>`;
+            }
+            return ln;
+        }).join('<br>');
+        rows.push(`
+            <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-phone text-[#003087] text-[11px] mt-0.5 shrink-0"></i>
+                <div class="text-[11px] md:text-xs font-semibold text-gray-700 leading-snug break-words">${formatted}</div>
+            </div>
+        `);
+    }
+
+    if (contact.email) {
+        const lines = contact.email.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const formatted = lines.map(em => `<a href="mailto:${em}" class="hover:text-[#003087] underline decoration-blue-200 underline-offset-2 break-all">${em}</a>`).join('<br>');
+        rows.push(`
+            <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-envelope text-[#003087] text-[11px] mt-0.5 shrink-0"></i>
+                <div class="text-[11px] md:text-xs font-semibold text-gray-700 leading-snug">${formatted}</div>
+            </div>
+        `);
+    }
+
+    if (contact.web) {
+        const lines = contact.web.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const formatted = lines.map(w => {
+            if (/^(https?:\/\/|www\.|[a-z0-9\-]+\.(com|co|org|travel|net))/i.test(w)) {
+                const href = /^https?:\/\//i.test(w) ? w : `https://${w.split(/\s+/)[0]}`;
+                return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="text-[#003087] hover:underline break-all">${w}</a>`;
+            }
+            return `<span>${w}</span>`;
+        }).join('<br>');
+        rows.push(`
+            <div class="flex items-start gap-2.5">
+                <i class="fa-solid fa-globe text-[#003087] text-[11px] mt-0.5 shrink-0"></i>
+                <div class="text-[11px] md:text-xs font-semibold text-gray-700 leading-snug">${formatted}</div>
+            </div>
+        `);
+    }
+
+    return `
+        <div class="glass-card rounded-xl p-3 border border-blue-100/80 space-y-2">
+            <p class="text-[9px] text-[#003087] font-black uppercase tracking-wider">Datos de contacto</p>
+            <div class="space-y-1.5">
+                ${rows.join('')}
+            </div>
+        </div>
+    `;
+}
+
 function openSidePanel(data) {
     if (typeof stopActiveAudio === 'function') stopActiveAudio();
     const rawCats = (data.categories && data.categories.length) ? data.categories : [data.category];
@@ -428,6 +488,8 @@ function openSidePanel(data) {
                 <div id="poi-description-text" class="glass-card rounded-xl p-3 text-[12px] md:text-[13px] text-gray-700 leading-tight font-medium italic">
                     ${data.description}
                 </div>
+
+                ${renderContactCard(data.contact)}
 
                 ${data.tags && data.tags.length ? `
                 <!-- 6. Tags / Experiencias -->

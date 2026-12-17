@@ -1,17 +1,3 @@
-/**
- * ============================================================================
- * ARCHIVO PRINCIPAL DE DATOS - RUTA TURÍSTICA SOSTENIBLE
- * ============================================================================
- * Este archivo contiene toda la información de los puntos turísticos y las 
- * categorías que se muestran en el mapa interactivo y en el planificador de rutas.
- * 
- * SOPORTE MULTI-CATEGORÍA:
- * Cada punto cuenta con:
- * - `category`: categoría principal (para el ícono primario del pin).
- * - `categories`: arreglo con todas las categorías en las que debe aparecer al filtrar.
- */
-
-// 1. CONFIGURACIÓN DE CATEGORÍAS (Filtros del panel izquierdo)
 const categories = [
   {
     "id": "todas",
@@ -108,7 +94,11 @@ const mockData = [
       "Relax en la playa",
       "Experiencias sensoriales",
       "Comida autóctona"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 302 438 1226\n+57 301 629 5205",
+      "web": "cartagenadeindias.travel/naturaleza-y-comunitario/volcan-del-totumo"
+    }
   },
   {
     "id": 2,
@@ -171,7 +161,12 @@ const mockData = [
       "Avistamiento de aves",
       "Vistas panorámicas",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 301 586 5489\n+57 310 490 6218",
+      "email": "cerrolavieja.piojo@gmail.com",
+      "web": "Instagram: @cerro.lavieja\nFacebook: facebook.com/profile.php?id=100090355510550"
+    }
   },
   {
     "id": 5,
@@ -190,7 +185,12 @@ const mockData = [
     "tags": [
       "Experiencias sensoriales",
       "Deportes náuticos"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 305 431 9920\n+57 300 440 0617",
+      "email": "servicioalcliente@caribeaventura.com",
+      "web": "caribeaventura.com\nInstagram: @caribeaventuraoficial\nFacebook: facebook.com/caribeaventuraoficial"
+    }
   },
   {
     "id": 6,
@@ -230,7 +230,10 @@ const mockData = [
       "Comida autóctona",
       "Relax en la playa",
       "Vistas panorámicas"
-    ]
+    ],
+    "contact": {
+      "web": "Instagram: @muelle1888"
+    }
   },
   {
     "id": 8,
@@ -249,7 +252,10 @@ const mockData = [
     "tags": [
       "Vistas panorámicas",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "web": "Instagram: @laventanadesuenos"
+    }
   },
   {
     "id": 9,
@@ -268,7 +274,11 @@ const mockData = [
     "tags": [
       "Artesanías",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 301 347 1778",
+      "email": "fundacionpuertocolombia@gmail.com"
+    }
   },
   {
     "id": 10,
@@ -330,7 +340,11 @@ const mockData = [
       "Deportes náuticos",
       "Vistas panorámicas",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 304 212 2713 (instructor)",
+      "web": "Instagram: @nauticasalinasdelrey"
+    }
   },
   {
     "id": 13,
@@ -375,7 +389,12 @@ const mockData = [
       "Artesanías",
       "Comida autóctona",
       "Vistas panorámicas"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 315 705 2155",
+      "email": "sombrerovueltiaobq@gmail.com",
+      "web": "Instagram: @ptsombrerovueltiao\nFacebook: facebook.com/p/parador-turístico-sombrero-vueltiao-100063467681843"
+    }
   },
   {
     "id": 15,
@@ -395,7 +414,11 @@ const mockData = [
       "Relax en la playa",
       "Deportes náuticos",
       "Comida autóctona"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 324 657 4633\n+57 304 633 8759",
+      "web": "marinapuertovelero.co (marina)"
+    }
   },
   {
     "id": 16,
@@ -414,7 +437,12 @@ const mockData = [
     "tags": [
       "Artesanías",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 316 027 2493\n+57 316 232 0277",
+      "email": "museo@galapa-atlantico.gov.co",
+      "web": "Instagram: @museomuga\nFacebook: facebook.com/museoarqueologico.galapa"
+    }
   },
   {
     "id": 17,
@@ -433,7 +461,12 @@ const mockData = [
     "tags": [
       "Avistamiento de aves",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 300 232 8120\n+57 300 800 4342",
+      "email": "realkidsfoundationco@gmail.com",
+      "web": "Instagram: @mariposariodelatlantico\nFacebook: facebook.com/butterflycaribe"
+    }
   },
   {
     "id": 18,
@@ -453,7 +486,12 @@ const mockData = [
       "Avistamiento de aves",
       "Experiencias sensoriales",
       "Vistas panorámicas"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 312 654 0325\n+57 318 518 7430",
+      "email": "parquemegua@gmail.com",
+      "web": "Instagram: @parquebiotematicomegua\nFacebook: facebook.com/parquebiotematicomeguaa"
+    }
   },
   {
     "id": 19,
@@ -472,7 +510,12 @@ const mockData = [
     "tags": [
       "Artesanías",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 304 482 7026 (solo WhatsApp)",
+      "email": "joseferserrano4@gmail.com",
+      "web": "Instagram: @museodemalambo\nFacebook: facebook.com/museodemalambomuma"
+    }
   },
   {
     "id": 20,
@@ -491,7 +534,10 @@ const mockData = [
     "tags": [
       "Vistas panorámicas",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "web": "Instagram: @_ventanaalmundo"
+    }
   },
   {
     "id": 21,
@@ -531,7 +577,10 @@ const mockData = [
       "Vistas panorámicas",
       "Comida autóctona",
       "Relax en la playa"
-    ]
+    ],
+    "contact": {
+      "web": "granmalecon.com\nInstagram: @granmaleconbaq\nFacebook: facebook.com/granmaleconbaq"
+    }
   },
   {
     "id": 23,
@@ -552,7 +601,11 @@ const mockData = [
       "Avistamiento de aves",
       "Experiencias sensoriales",
       "Vistas panorámicas"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 304 249 9937",
+      "web": "ecoturismocienagademallorquin.com\nInstagram: @cienagademallorquin"
+    }
   },
   {
     "id": 24,
@@ -571,7 +624,11 @@ const mockData = [
     "tags": [
       "Vistas panorámicas",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 313 650 9753\n+57 311 432 4646",
+      "web": "cartagenadeindias.travel/naturaleza-y-comunitario/galerazamba"
+    }
   },
   {
     "id": 25,
@@ -648,7 +705,11 @@ const mockData = [
     "price": "N/A.",
     "tags": [
       "Servicios (aeropuertos)"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 (605) 316 0900",
+      "web": "@aeropuertobaq"
+    }
   },
   {
     "id": 29,
@@ -690,7 +751,11 @@ const mockData = [
     "tags": [
       "Artesanías",
       "Experiencias sensoriales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 385 3524 (Carnaval de Barranquilla S.A.S.)",
+      "web": "museodelcarnavaldebarranquilla.org"
+    }
   },
   {
     "id": 31,
@@ -708,7 +773,11 @@ const mockData = [
     "price": "N/A.",
     "tags": [
       "Servicios (aeropuertos)"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 693 1351 ext. 2747 (call center)",
+      "web": "aeropuertocartagena.com.co\nInstagram: @aeropuertocartagena"
+    }
   },
   {
     "id": 32,
@@ -775,7 +844,12 @@ const mockData = [
       "UF2",
       "Ruta 90A01",
       "PR 1+905"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 35,
@@ -838,7 +912,12 @@ const mockData = [
     "tags": [
       "Comida autóctona",
       "Artesanías"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 313 235 4770\n+57 314 528 8931\n+57 305 338 5644",
+      "email": "fundacioncesarmirandaperez@gmail.com",
+      "web": "Instagram: @enyu.cate"
+    }
   },
   {
     "id": 38,
@@ -907,7 +986,12 @@ const mockData = [
       "Senderismo",
       "Rutas ecológicas",
       "Hospedaje"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 314 754 0211\n+57 324 461 8733",
+      "email": "angerapio2024@gmail.com",
+      "web": "Instagram: @calvaduria_ecoturismo\nFacebook: facebook.com/profile.php?id=61579076711618"
+    }
   },
   {
     "id": 41,
@@ -926,7 +1010,10 @@ const mockData = [
     "tags": [
       "Religiosos",
       "Comunitarios y culturales"
-    ]
+    ],
+    "contact": {
+      "web": "Instagram: @santuariomarianoptocolombia"
+    }
   },
   {
     "id": 42,
@@ -976,7 +1063,10 @@ const mockData = [
       "Presentaciones culturales",
       "Feria gastronómica",
       "Actividades recreativas"
-    ]
+    ],
+    "contact": {
+      "web": "Instagram: @festivaldelmaryelturismo\nFacebook: facebook.com/profile.php?id=100064929523815"
+    }
   },
   {
     "id": 44,
@@ -996,7 +1086,10 @@ const mockData = [
       "Celebraciones religiosas",
       "Atención espiritual",
       "Actividades comunitarias y pastorales"
-    ]
+    ],
+    "contact": {
+      "web": "Facebook: facebook.com/parroquiasanjosetubara"
+    }
   },
   {
     "id": 45,
@@ -1162,7 +1255,11 @@ const mockData = [
       "Áreas de esparcimiento",
       "Juegos para niños",
       "Artesanías"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 330 3700",
+      "email": "asocultuarteraicesdemalambo@gmail.com"
+    }
   },
   {
     "id": 52,
@@ -1246,7 +1343,10 @@ const mockData = [
       "Exhibiciones permanentes",
       "Actividades pedagógicas",
       "Turismo histórico-patrimonial"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 312 693 5522\n+57 310 732 1920"
+    }
   },
   {
     "id": 56,
@@ -1296,7 +1396,11 @@ const mockData = [
       "Senderismo",
       "Entretenimiento nocturno",
       "Turismo sostenible"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 302 286 2669\n+57 312 663 8754",
+      "web": "Instagram: @tambomarinaecohostal"
+    }
   },
   {
     "id": 58,
@@ -1408,7 +1512,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 0+000"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 63,
@@ -1429,7 +1538,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 7+020"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 64,
@@ -1451,7 +1565,12 @@ const mockData = [
       "UF3",
       "Ruta 90A01",
       "PR 15+1100"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 65,
@@ -1472,7 +1591,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 15+1100"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 66,
@@ -1493,7 +1617,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 93+600"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 67,
@@ -1514,7 +1643,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 1+360"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 68,
@@ -1536,7 +1670,12 @@ const mockData = [
       "UF4",
       "Ruta 90A01",
       "PR 103+600"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 69,
@@ -1557,7 +1696,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 100+070"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 70,
@@ -1578,7 +1722,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 102+900"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 71,
@@ -1599,7 +1748,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 105+760"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 72,
@@ -1620,7 +1774,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 106+900"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 73,
@@ -1641,7 +1800,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 108+050"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 74,
@@ -1662,7 +1826,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 103+600"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 75,
@@ -1683,7 +1852,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 90A01",
       "PR 97+000 - PR 106+000"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 76,
@@ -1705,7 +1879,12 @@ const mockData = [
       "UF5",
       "Ruta 25AT04",
       "PR 11+700"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 77,
@@ -1726,7 +1905,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 3+900"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 78,
@@ -1768,7 +1952,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 16+000"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 80,
@@ -1789,7 +1978,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 12+200"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 81,
@@ -1810,7 +2004,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 6+000 / PR 16+000"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 82,
@@ -1832,7 +2031,12 @@ const mockData = [
       "UF6",
       "Ruta 25AT04",
       "PR 19+300"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 83,
@@ -1853,7 +2057,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 26+130"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 84,
@@ -1874,7 +2083,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 25+850"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 85,
@@ -1897,7 +2111,12 @@ const mockData = [
       "Parador turístico",
       "Ruta 25AT04",
       "PR 24+138"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 86,
@@ -1917,7 +2136,12 @@ const mockData = [
       "Infraestructura",
       "Corredor Vial",
       "Ruta AT05"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 87,
@@ -1938,7 +2162,12 @@ const mockData = [
       "Corredor Vial",
       "Ruta 25AT04",
       "PR 35+400"
-    ]
+    ],
+    "contact": {
+      "phone": "Atención al usuario: +57 321 226 5650\nEmergencias 24 h: #567 · +57 311 480 3629 · 01 8000 977 330",
+      "email": "contacto@rutacostera.co",
+      "web": "www.rutacostera.co\nInstagram: @rutacostera_\nFacebook: facebook.com/RutaCosteraCaba"
+    }
   },
   {
     "id": 88,
@@ -2047,7 +2276,11 @@ const mockData = [
       "Evento masivo",
       "Música y danza",
       "Desfiles y comparsas"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 385 3524",
+      "web": "carnavaldebarranquilla.org\nInstagram: @carnavalbaq\nFacebook: facebook.com/carnavalbaq"
+    }
   },
   {
     "id": 93,
@@ -2144,7 +2377,11 @@ const mockData = [
       "Museo",
       "Cultura",
       "Arqueología"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 654 5014\n+57 605 660 0778",
+      "web": "banrepcultural.org/cartagena"
+    }
   },
   {
     "id": 98,
@@ -2222,7 +2459,12 @@ const mockData = [
     "tags": [
       "Museo de sitio",
       "Patrimonio militar colonial"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 656 1233\n+57 310 657 0701",
+      "email": "comunicaciones@smpcartagena.org",
+      "web": "smpcartagena.org/museo-de-las-fortificaciones\nInstagram: @smpcartagena"
+    }
   },
   {
     "id": 102,
@@ -2261,7 +2503,11 @@ const mockData = [
       "Teatro",
       "Centro cultural",
       "Espectáculos"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 322 5660\n+57 605 371 6666 ext. 5150 y 5155",
+      "web": "banrepcultural.org/barranquilla/teatro-amira-de-la-rosa"
+    }
   },
   {
     "id": 104,
@@ -2360,7 +2606,12 @@ const mockData = [
       "Zoológico",
       "Conservación",
       "Educación ambiental"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 320 560 4163 (teléfono y WhatsApp)",
+      "email": "info@zoobaq.org",
+      "web": "zoobaq.org\nInstagram: @zoobaq"
+    }
   },
   {
     "id": 109,
@@ -2400,7 +2651,12 @@ const mockData = [
       "Biblioteca pública",
       "Centro cultural",
       "Archivo regional"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 379 29 49",
+      "email": "bpc@clena.org",
+      "web": "https://www.bibliotecapilotodelcaribe.com/"
+    }
   },
   {
     "id": 111,
@@ -2500,7 +2756,11 @@ const mockData = [
       "Museo de arte",
       "Exposiciones",
       "Cultura contemporánea"
-    ]
+    ],
+    "contact": {
+      "email": "comunicaciones@mambq.org",
+      "web": "mambq.org\nInstagram: @mambq_museo"
+    }
   },
   {
     "id": 116,
@@ -2540,7 +2800,11 @@ const mockData = [
       "Museo arqueológico",
       "Pueblos Karib",
       "Educación cultural"
-    ]
+    ],
+    "contact": {
+      "email": "mapuka@uninorte.edu.co",
+      "web": "uninorte.edu.co/web/centro-cultural-cayena/museo"
+    }
   },
   {
     "id": 118,
@@ -2640,7 +2904,11 @@ const mockData = [
       "Fortaleza colonial",
       "Museo",
       "Patrimonio Unesco"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 605 642 1293",
+      "web": "fortificacionescartagena.com.co\nInstagram: @fortificacionesctg\nFacebook: facebook.com/fortificacionescartagena"
+    }
   },
   {
     "id": 123,
@@ -2680,7 +2948,12 @@ const mockData = [
       "Patrimonio religioso",
       "Museo",
       "Visita cultural"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 302 267 1257 (WhatsApp)\n+57 311 661 2883 (parroquia)",
+      "email": "comunicaciones@sanpedroclaver.co",
+      "web": "sanpedroclaver.co\nInstagram: @museosanpedroclaver"
+    }
   },
   {
     "id": 125,
@@ -2758,8 +3031,8 @@ const mockData = [
     ],
     "title": "Rhizotour – Asociación ecoturística",
     "description": "Rhizotour es una asociación ecoturística de Santa Catalina dedicada a la educación ambiental y al aprovechamiento sostenible de los ecosistemas estratégicos de la zona. Ofrece rutas de avistamiento de aves, paseos en lancha, senderismo y turismo rural, con la conservación como hilo conductor de cada recorrido. Productos y servicios: Rutas turísticas, avistamiento de aves, paseos en lancha y senderismo, turismo rural.",
-    "lat": 10.6053,
-    "lng": -75.2911,
+    "lat": 10.731929,
+    "lng": -75.265043,
     "image": "assets/images/puntos/rhizotour.webp",
     "location": "Santa Catalina, Bolívar.",
     "hours": "8:00 a.m. - 12:00 m. y 2:00 p.m. - 6:00 p.m.",
@@ -3014,7 +3287,11 @@ const mockData = [
       "Vistas panorámicas",
       "Senderismo",
       "Pozos naturales"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 301 576 6142",
+      "email": "fundecharcones@gmail.com"
+    }
   },
   {
     "id": 140,
@@ -3120,7 +3397,11 @@ const mockData = [
       "Recorrido por 22 ambientes",
       "Presentación Aves al vuelo",
       "Educación ambiental y conservación"
-    ]
+    ],
+    "contact": {
+      "phone": "+57 314 610 4049 (WhatsApp)",
+      "web": "aviarionacional.co\nInstagram: @aviarionacional\nFacebook: facebook.com/AviarioNacionalDeColombia"
+    }
   },
   {
     "id": 145,
