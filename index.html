@@ -315,92 +315,6 @@
             </div>
         </div>
 
-        <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-[2000] hidden md:hidden transition-opacity"></div>
-
-        <!-- Mobile Menu Sidebar (Diseño Figma Móvil en Azul Principal #003087) -->
-        <div id="mobile-menu" class="fixed top-0 left-0 h-full w-[300px] bg-[#003087] text-white z-[2010] -translate-x-full md:hidden transition-transform duration-300 shadow-2xl flex flex-col overflow-y-auto">
-            <!-- Barra superior del menú móvil -->
-            <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between bg-[#001843]">
-                <a href="https://www.rutacostera.co/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center">
-                    <img alt="Ruta Costera | ISA Vías" class="h-9 w-auto" src="assets/images/logo-ruta-costera.svg" />
-                </a>
-                <button id="close-menu" class="p-2 hover:bg-white/10 rounded-lg text-white transition-colors" aria-label="Cerrar menú">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-
-            <!-- Secciones de la Aplicación Turística -->
-            <div class="px-4 pt-4 pb-2">
-                <span class="px-2 text-[10px] font-bold text-[#0099ff] uppercase tracking-[0.18em]">Ruta Turística Sostenible</span>
-                <div class="mt-2 space-y-1">
-                    <a href="#" id="mobile-mapa-link" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-bold text-white transition-colors">
-                        <span class="flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-[#ff6b00]"></i> Mapa Interactivo</span>
-                        <i class="fa-solid fa-chevron-right text-xs text-white/60"></i>
-                    </a>
-                    <a href="#" id="mobile-rutas-link" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/10 text-sm font-bold text-white transition-colors">
-                        <span class="flex items-center gap-3"><i class="fa-solid fa-route text-[#0099ff]"></i> Planificador y Rutas</span>
-                        <i class="fa-solid fa-chevron-right text-xs text-white/60"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Conexiones Turísticas -->
-            <div class="px-4 py-2 border-t border-white/10">
-                <details class="group" open>
-                    <summary class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold cursor-pointer list-none">
-                        <span>Conexiones Turísticas</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-white/70 group-open:rotate-180 transition-transform"></i>
-                    </summary>
-                    <div class="mt-1 pl-3 space-y-1 border-l border-white/15 ml-3">
-                        <a href="https://www.visitcartagena.com.co/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visit Cartagena</a>
-                        <a href="https://barranquilla.gov.co/descubre/recorridos-por-barranquilla" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visit Barranquilla</a>
-                        <a href="https://colombiavisible.com/ruta-de-la-cumbia-y-otras-musicas-del-caribe/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Ruta de la Cumbia</a>
-                        <a href="https://www.visitatlantico.com/ruta23" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visita Atlántico</a>
-                        <a href="https://colombiaartesanal.com.co/rutas/atlantico/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Colombia Artesanal</a>
-                    </div>
-                </details>
-            </div>
-
-            <!-- Idioma / Language Selector en Móvil -->
-            <div class="px-6 py-3 border-t border-white/10">
-                <span class="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">Idioma / Language</span>
-                <div class="grid grid-cols-4 gap-2 mt-2">
-                    <button id="mobile-lang-es" onclick="changeLanguage('es', 'ESP')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-[#ff6b00] bg-white text-[#ff6b00] transition-colors">
-                        <img src="https://flagcdn.com/w40/co.png" class="w-6 h-auto rounded shadow-sm" alt="CO">
-                        <span class="text-[9px] font-black mt-1">ES</span>
-                    </button>
-                    <button id="mobile-lang-en" onclick="changeLanguage('en', 'ENG')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
-                        <img src="https://flagcdn.com/w40/us.png" class="w-6 h-auto rounded shadow-sm" alt="EN">
-                        <span class="text-[9px] font-black mt-1">EN</span>
-                    </button>
-                    <button id="mobile-lang-pt" onclick="changeLanguage('pt', 'POR')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
-                        <img src="https://flagcdn.com/w40/br.png" class="w-6 h-auto rounded shadow-sm" alt="BR">
-                        <span class="text-[9px] font-black mt-1">PT</span>
-                    </button>
-                    <button id="mobile-lang-fr" onclick="changeLanguage('fr', 'FRA')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
-                        <img src="https://flagcdn.com/w40/fr.png" class="w-6 h-auto rounded shadow-sm" alt="FR">
-                        <span class="text-[9px] font-black mt-1">FR</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Pie del menú móvil (Figma: Botón Naranja Líneas de emergencia + Redes Sociales) -->
-            <div class="mt-auto p-5 border-t border-white/15 bg-[#001843] space-y-4">
-                <a href="https://www.rutacostera.co/contacto/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-full bg-[#ff6b00] hover:bg-[#e55f00] text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg transition-colors">
-                    <i class="fa-solid fa-phone text-xs"></i>
-                    <span>Líneas de emergencia</span>
-                </a>
-                <div class="flex items-center justify-center gap-4 text-white/85">
-                    <a href="https://www.linkedin.com/company/ruta-costera-isa/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://www.facebook.com/RutaCosteraCaba/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/rutacostera_/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-instagram"></i></a>
-                    <a href="https://x.com/RutaCostera_" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff] inline-flex items-center" aria-label="X"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-                    <a href="https://www.youtube.com/@rutacostera_" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-youtube"></i></a>
-                </div>
-            </div>
-        </div>
-
         <!-- 2. Header / Barra Principal de Navegación (Blanco Esmerilado arriba → Azul Sólido #003087 al hacer scroll) -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[74px] flex items-center justify-between gap-4">
             <!-- Izquierda: Botón Hamburguesa (Móvil) + Logo Ruta Costera | ISA Vías + Título Ruta Turística -->
@@ -470,6 +384,92 @@
             </nav>
         </div>
     </header>
+
+    <!-- Mobile Menu Overlay (Fuera del header para evitar recorte por backdrop-filter) -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-[2000] hidden md:hidden transition-opacity"></div>
+
+    <!-- Mobile Menu Sidebar (Diseño Figma Móvil en Azul Principal #003087) -->
+    <div id="mobile-menu" class="fixed inset-y-0 left-0 w-[300px] bg-[#003087] text-white z-[2010] -translate-x-full md:hidden transition-transform duration-300 shadow-2xl flex flex-col overflow-y-auto">
+        <!-- Barra superior del menú móvil -->
+        <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between bg-[#001843]">
+            <a href="https://www.rutacostera.co/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center">
+                <img alt="Ruta Costera | ISA Vías" class="h-9 w-auto" src="assets/images/logo-ruta-costera.svg" />
+            </a>
+            <button id="close-menu" class="p-2 hover:bg-white/10 rounded-lg text-white transition-colors" aria-label="Cerrar menú">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Secciones de la Aplicación Turística -->
+        <div class="px-4 pt-4 pb-2">
+            <span class="px-2 text-[10px] font-bold text-[#0099ff] uppercase tracking-[0.18em]">Ruta Turística Sostenible</span>
+            <div class="mt-2 space-y-1">
+                <a href="#" id="mobile-mapa-link" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-bold text-white transition-colors">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-map-location-dot text-[#ff6b00]"></i> Mapa Interactivo</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-white/60"></i>
+                </a>
+                <a href="#" id="mobile-rutas-link" class="mobile-nav-link flex items-center justify-between px-3 py-3 rounded-xl hover:bg-white/10 text-sm font-bold text-white transition-colors">
+                    <span class="flex items-center gap-3"><i class="fa-solid fa-route text-[#0099ff]"></i> Planificador y Rutas</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-white/60"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Conexiones Turísticas -->
+        <div class="px-4 py-2 border-t border-white/10">
+            <details class="group" open>
+                <summary class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-white/10 text-sm font-semibold cursor-pointer list-none">
+                    <span>Conexiones Turísticas</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-white/70 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <div class="mt-1 pl-3 space-y-1 border-l border-white/15 ml-3">
+                    <a href="https://www.visitcartagena.com.co/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visit Cartagena</a>
+                    <a href="https://barranquilla.gov.co/descubre/recorridos-por-barranquilla" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visit Barranquilla</a>
+                    <a href="https://colombiavisible.com/ruta-de-la-cumbia-y-otras-musicas-del-caribe/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Ruta de la Cumbia</a>
+                    <a href="https://www.visitatlantico.com/ruta23" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Visita Atlántico</a>
+                    <a href="https://colombiaartesanal.com.co/rutas/atlantico/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 text-xs text-white/85 hover:text-white rounded-lg hover:bg-white/10">Colombia Artesanal</a>
+                </div>
+            </details>
+        </div>
+
+        <!-- Idioma / Language Selector en Móvil -->
+        <div class="px-6 py-3 border-t border-white/10">
+            <span class="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">Idioma / Language</span>
+            <div class="grid grid-cols-4 gap-2 mt-2">
+                <button id="mobile-lang-es" onclick="changeLanguage('es', 'ESP')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-[#ff6b00] bg-white text-[#ff6b00] transition-colors">
+                    <img src="https://flagcdn.com/w40/co.png" class="w-6 h-auto rounded shadow-sm" alt="CO">
+                    <span class="text-[9px] font-black mt-1">ES</span>
+                </button>
+                <button id="mobile-lang-en" onclick="changeLanguage('en', 'ENG')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
+                    <img src="https://flagcdn.com/w40/us.png" class="w-6 h-auto rounded shadow-sm" alt="EN">
+                    <span class="text-[9px] font-black mt-1">EN</span>
+                </button>
+                <button id="mobile-lang-pt" onclick="changeLanguage('pt', 'POR')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
+                    <img src="https://flagcdn.com/w40/br.png" class="w-6 h-auto rounded shadow-sm" alt="BR">
+                    <span class="text-[9px] font-black mt-1">PT</span>
+                </button>
+                <button id="mobile-lang-fr" onclick="changeLanguage('fr', 'FRA')" class="flex flex-col items-center justify-center p-2 rounded-xl border border-white/20 text-white hover:bg-white/10 transition-colors">
+                    <img src="https://flagcdn.com/w40/fr.png" class="w-6 h-auto rounded shadow-sm" alt="FR">
+                    <span class="text-[9px] font-black mt-1">FR</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pie del menú móvil (Figma: Botón Naranja Líneas de emergencia + Redes Sociales) -->
+        <div class="mt-auto p-5 border-t border-white/15 bg-[#001843] space-y-4">
+            <a href="https://www.rutacostera.co/contacto/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-full bg-[#ff6b00] hover:bg-[#e55f00] text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg transition-colors">
+                <i class="fa-solid fa-phone text-xs"></i>
+                <span>Líneas de emergencia</span>
+            </a>
+            <div class="flex items-center justify-center gap-4 text-white/85">
+                <a href="https://www.linkedin.com/company/ruta-costera-isa/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/RutaCosteraCaba/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/rutacostera_/" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-instagram"></i></a>
+                <a href="https://x.com/RutaCostera_" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff] inline-flex items-center" aria-label="X"><svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                <a href="https://www.youtube.com/@rutacostera_" target="_blank" rel="noopener noreferrer" class="hover:text-[#0099ff]"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
 
     <!-- Content Area -->
     <main class="flex-1 bg-gray-50 flex flex-col overflow-hidden relative">
@@ -809,9 +809,9 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <!-- App JS -->
-    <script src="assets/js/data.js?v=9.18"></script>
-    <script src="assets/js/itinerary.js?v=9.18"></script>
-    <script src="assets/js/app.js?v=9.18"></script>
+    <script src="assets/js/data.js?v=9.19"></script>
+    <script src="assets/js/itinerary.js?v=9.19"></script>
+    <script src="assets/js/app.js?v=9.19"></script>
 
     <!-- Comportamiento de Header Corporativo al hacer scroll -->
     <script>
